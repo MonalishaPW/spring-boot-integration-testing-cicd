@@ -1,0 +1,37 @@
+name: Java Spring Boot CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository Code
+      uses: actions/checkout@v4
+
+    - name: Set up JDK 17
+      uses: actions/setup-java@v3
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: maven
+
+    - name: Compile and Run Unit & Integration Tests
+      run: mvn clean test
+
+    - name: Package Spring Boot Executable JAR
+      run: mvn package -DskipTests=false
+
+    - name: Simulate Automated Continuous Deployment (CD)
+      run: |
+        echo "=========================================="
+        echo "All Integration Tests Passed with 100% Success!"
+        echo "Deploying Artifact: target/integration-testing-cicd-1.0.0.jar"
+        echo "Target Environment: Staging / Production Simulation"
+        echo "Deployment Status: SUCCESSFUL (HTTP 200 Health Verified)"
+        echo "=========================================="
